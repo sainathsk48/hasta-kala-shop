@@ -1,8 +1,10 @@
-gradlew text eol=lf
+gradlew text eol=lf linguist-vendored
 *.bat text eol=crlf
+gradlew.bat linguist-vendored
+gradle/** linguist-vendored
 *.jar binary
 *.png binary
 
 # The Android application and its tests are written in Java.
-app/src/**/*.java linguist-language=Java linguist-detectable
+*.java linguist-language=Java linguist-detectable
 *.py -linguist-detectable

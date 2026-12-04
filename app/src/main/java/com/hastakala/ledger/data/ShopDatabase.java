@@ -6,6 +6,7 @@ import androidx.room.Database;
 import androidx.room.Room;
 import androidx.room.RoomDatabase;
 
+/** Room database storing shop products, sales, and itemized receipt lines. */
 @Database(entities = {Product.class, Sale.class, SaleLine.class}, version = 1, exportSchema = true)
 public abstract class ShopDatabase extends RoomDatabase {
     private static volatile ShopDatabase instance;
