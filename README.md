@@ -4,6 +4,22 @@
 
 By transforming simple sales logging into actionable business intelligence, this app helps artisans eliminate "dead stock" and focus on producing their most profitable designs.
 
+## Android app
+
+The native Android app lets an artisan maintain stock, create itemized bills, look up receipts, and review sales offline. It is written in **Java**, persists the ledger with **Room**, and uses **MPAndroidChart** for weekly and monthly revenue charts.
+
+[Open the Android project and build instructions](android/)
+
+<p>
+  <img src="android/images/overview.png" width="210" alt="Weekly sales dashboard showing revenue and daily sales">
+  <img src="android/images/category-income.png" width="210" alt="Revenue split across textiles, pottery, and homeware">
+  <img src="android/images/billing.png" width="210" alt="A draft bill for one block-print tote">
+</p>
+
+Screenshots use sample sales from an Android emulator.
+
+## Streamlit web app
+
 ---
 
 ## 🚀 Key Features
