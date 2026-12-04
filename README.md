@@ -1,84 +1,43 @@
-# 🎨 Hasta-Kala Shop (Micro-Sales Analytics)
+# Hasta Kala
 
-**Hasta-Kala Shop** is a professional data-driven billing and analytics tool designed specifically for small-scale artisans and craftspeople. 
+**Java · Room Database · MPAndroidChart**
 
-By transforming simple sales logging into actionable business intelligence, this app helps artisans eliminate "dead stock" and focus on producing their most profitable designs.
+Project brief for February–May 2026
 
-## Android app
+Hasta Kala is an offline Android billing and inventory app for small-scale entrepreneurs. An artisan can record a sale at a market, see how much stock is left, and check how much the shop earned this week or month. All sales figures are gross revenue in Indian rupees.
 
-The native Android app lets an artisan maintain stock, create itemized bills, look up receipts, and review sales offline. It is written in **Java**, persists the ledger with **Room**, and uses **MPAndroidChart** for weekly and monthly revenue charts.
+## Features
 
-[Open the Android project and build instructions](android/)
+- **Billing and sales tracking.** Build a bill with multiple products and quantities. Completing it creates an itemized receipt and deducts stock in one Room transaction. Receipts retain the names and prices used at checkout.
+- **Inventory.** Add products by name and category, set a selling price, and update stock. Checkout checks availability and asks the seller to review a bill if a price has changed.
+- **Micro-sales analytics.** Switch between **This week** and **This month** to see income, bill count, and units sold. MPAndroidChart displays a bar chart of revenue over time and a pie chart of revenue by product category. Weeks begin on Monday, and monthly bars group days 1–7, 8–14, and the remaining date ranges.
 
 <p>
-  <img src="android/images/overview.png" width="210" alt="Weekly sales dashboard showing revenue and daily sales">
-  <img src="android/images/category-income.png" width="210" alt="Revenue split across textiles, pottery, and homeware">
-  <img src="android/images/billing.png" width="210" alt="A draft bill for one block-print tote">
+  <img src="images/overview.png" width="205" alt="Weekly sales income and daily revenue bar chart">
+  <img src="images/category-income.png" width="205" alt="Pie chart of revenue from textiles, pottery, and homeware">
+  <img src="images/billing.png" width="205" alt="Draft bill for a block-print tote">
 </p>
 
-Screenshots use sample sales from an Android emulator.
+Screenshots show sample sales. A fresh installation starts with an empty inventory.
 
-## Streamlit web app
+## Run the Android app
 
----
+1. Clone this repository and open its root folder in Android Studio.
+2. Use JDK 17 or 21, Android SDK Platform 36, and Android SDK Build Tools 35.0.0. Sync the Gradle project.
+3. Run the **app** configuration on an Android 8.0 (API 26) or newer device or emulator.
+4. In **Inventory**, add a product. In **Billing**, select a quantity and tap **Create receipt**. Open **Receipts** for the itemized sale or **Overview** for the updated charts.
 
-## 🚀 Key Features
+This command builds the debug APK and runs the unit tests from the repository root.
 
-### 📊 Real-Time Dashboard
-*   **Total Revenue Tracking**: Monitor your financial growth at a glance.
-*   **Revenue Analysis**: Interactive Bar Charts filterable by **Week, Month, and Year**.
-*   **Best Seller Tracking**: Visual Pie Charts identifying top-performing colors and variants.
-*   **Artisan Insights**: Automated intelligence that highlights your biggest revenue drivers and suggests what to make more of.
+```sh
+./gradlew assembleDebug testDebugUnitTest
+```
 
-### 💸 Quick Bill System
-*   **Rapid Sales Logging**: A tactile interface optimized for busy markets—log a sale in 3 clicks.
-*   **Automatic Inventory Sync**: Every sale automatically reduces stock levels in real-time.
+On Windows, use `.\gradlew.bat assembleDebug testDebugUnitTest`. The APK is written to `app/build/outputs/apk/debug/app-debug.apk`. With a device or emulator connected, run `./gradlew connectedDebugAndroidTest` or `.\gradlew.bat connectedDebugAndroidTest`.
 
-### 🚨 Proactive Stock Management
-*   **Stock Alerts**: Automatic red banners warn you when an item drops to 2 or fewer units.
-*   **Restock Page**: A dedicated tool to update your stock levels after you've produced new items.
+## Source and tests
 
-### 📑 Professional Reporting
-*   **Income Log**: A detailed history of every transaction.
-*   **CSV Exports**: One-click downloads of your sales data for advanced analysis in Excel or Google Sheets.
-
----
-
-## 🛠️ Tech Stack
-*   **Python 3.x**
-*   **Streamlit** (UI Framework)
-*   **Pandas** (Data Handling)
-*   **Plotly** (Interactive Analytics)
-
----
-
-## 📦 Local Installation
-
-If you want to run this app on your own computer:
-
-1.  **Clone the repository**:
-    ```bash
-    git clone https://github.com/sainathsk48/hasta-kala-shop.git
-    cd hasta-kala-shop
-    ```
-
-2.  **Install dependencies**:
-    ```bash
-    pip install -r requirements.txt
-    ```
-
-3.  **Run the app**:
-    ```bash
-    streamlit run app.py
-    ```
-
----
-
-## ☁️ Deployment
-This app is optimized for **Streamlit Community Cloud**. To deploy your own version:
-1. Push this code to a GitHub repository.
-2. Connect the repository to [share.streamlit.io](https://share.streamlit.io).
-3. The app will automatically build and stay updated with every push.
-
----
-*Created with ❤️ for artisans everywhere.*
+- [Room database and checkout transactions](app/src/main/java/com/hastakala/ledger/data/ShopDao.java)
+- [Weekly and monthly sales dashboard](app/src/main/java/com/hastakala/ledger/Dashboard.java)
+- [Calendar-period unit tests](app/src/test/java/com/hastakala/ledger/SalesPeriodTest.java)
+- [On-device billing and database tests](app/src/androidTest/java/com/hastakala/ledger/)
