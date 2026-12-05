@@ -12,11 +12,10 @@ Hasta Kala is an offline Android billing and inventory app for small-scale entre
 - **Inventory.** Add products by name and category, set a selling price, and update stock. Checkout checks availability and asks the seller to review a bill if a price has changed.
 - **Micro-sales analytics.** Switch between **This week** and **This month** to see income, bill count, and units sold. MPAndroidChart displays a bar chart of revenue over time and a pie chart of revenue by product category. Weeks begin on Monday, and monthly bars group days 1–7, 8–14, and the remaining date ranges.
 
-<p>
-  <img src="images/overview.png" width="205" alt="Weekly sales income and daily revenue bar chart">
-  <img src="images/category-income.png" width="205" alt="Pie chart of revenue from textiles, pottery, and homeware">
-  <img src="images/billing.png" width="205" alt="Draft bill for a block-print tote">
-</p>
+<img width="359" height="806" alt="Screenshot 2026-12-05 114817" src="https://github.com/user-attachments/assets/4730bd80-d167-448c-9537-88bd24b01720" />
+<img width="359" height="806" alt="Screenshot 2026-12-05 114829" src="https://github.com/user-attachments/assets/1b4e5ba6-3eee-44bd-9c3e-2011d384d51a" />
+<img width="360" height="808" alt="Screenshot 2026-12-05 114837" src="https://github.com/user-attachments/assets/42df697a-3557-4a09-a1e7-75da83789f1e" />
+
 
 Screenshots show sample sales. A fresh installation starts with an empty inventory.
 
